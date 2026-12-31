@@ -1,0 +1,37 @@
+# Render Blueprint: deploys the API (server/) as a free Node web service.
+# In the Render dashboard: New → Blueprint → pick this repo. Then fill the env vars marked sync: false.
+services:
+  - type: web
+    name: rms-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        sync: false # your web app URL, e.g. https://rms-fyp.web.app
+      - key: OTP_SECRET
+        sync: false # long random string (openssl rand -hex 32)
+      - key: SMTP_USER
+        sync: false # Gmail address
+      - key: SMTP_PASS
+        sync: false # Gmail App Password
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false # rms-fyp
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false # from the service account JSON
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false # from the service account JSON, keep the \n characters
+      - key: ADMIN_SETUP_ENABLED
+        value: "true" # set to false after the first admin is created

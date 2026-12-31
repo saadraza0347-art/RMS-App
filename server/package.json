@@ -1,0 +1,21 @@
+{
+  "name": "rms-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend API for the RMS app. Auth stays on Firebase; all app data (events, services, reservations, users) lives in Firestore.",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "seed": "node seed.js",
+    "seed:admin": "node seed.js --make-admin"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "firebase-admin": "^12.5.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.4.0"
+  }
+}

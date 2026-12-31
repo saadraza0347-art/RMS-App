@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "RMS",
+    "slug": "rms-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rms.reservations",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "RMS uses your location to sort vendors by distance.",
+        "NSPhotoLibraryUsageDescription": "RMS needs access to your photos so vendors can upload pictures of their work."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.rms.reservations",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "rms",
+    "backgroundColor": "#F4F4F4",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "RMS uses your location to sort vendors by distance."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RMS needs access to your photos so vendors can upload pictures of their work."
+        }
+      ]
+    ]
+  }
+}
